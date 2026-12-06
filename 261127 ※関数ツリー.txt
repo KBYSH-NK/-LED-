@@ -1,0 +1,42 @@
+《main関数》
+
+initialization() //初期化
+    《I/Oポート初期化》
+    《ITU0(TBC)初期化》
+    《ITU2(Buzzaer)初期化》
+　　《LCD初期化》
+　　《※追加》
+        game_state = STATE_WAIT //「WAIT」に遷移
+
+while(1)
+
+    STATE_WAIT //「待ち」
+	wait_process() 
+	    《LCD表示》"READY"
+	　　if SW1SW3同時押し
+		init_tsuika()
+	        game_start()
+		　　《ブザー２回》		    
+		　　game_state = STATE_GAME //「GAME」に遷移
+
+    STATE_GAME //「ゲーム中」
+	game_process() 
+	    if 2msごとに ※ダイナミック制御
+		scan_led()
+		    sayuido()		
+            if 500msごとに ※落下
+		gohyaku() //end→ゲームオーバーに遷移
+	    if 5000msごとに ※LCD表示
+		lcd_location()
+		lcd_string()
+		lcd_location()
+		lcd_string()
+		sprintf()
+		lcd_location()
+		lcd_string()
+
+    STATE_GAMEOVER //「ゲームオーバー」
+	gameover_process() 
+	    《ブザー３回》
+	    led_zero() 
+	    game_state = STATE_WAIT //「WAIT」に遷移
