@@ -6,15 +6,16 @@ initialization() //初期化
     《ITU2(Buzzaer)初期化》
 　　《LCD初期化》
 　　《※追加》
+	srand()
         game_state = STATE_WAIT //「WAIT」に遷移
 
 while(1)
-
     STATE_WAIT //「待ち」
 	wait_process() 
 	    《LCD表示》"READY"
 	　　if SW1SW3同時押し
 		init_tsuika()
+		    led_zero()
 	        game_start()
 		　　《ブザー２回》		    
 		　　game_state = STATE_GAME //「GAME」に遷移
@@ -26,15 +27,8 @@ while(1)
 		    sayuido()		
             if 500msごとに ※落下
 		gohyaku() //end→ゲームオーバーに遷移
-	    if 5000msごとに ※LCD表示
-		lcd_location()
-		lcd_string()
-		lcd_location()
-		lcd_string()
-		sprintf()
-		lcd_location()
-		lcd_string()
-
+	    if 得点が更新されるごとに ※LCD表示
+		《LCD表示》
     STATE_GAMEOVER //「ゲームオーバー」
 	gameover_process() 
 	    《ブザー３回》
